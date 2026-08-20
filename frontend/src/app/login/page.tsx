@@ -1,0 +1,9 @@
+"use client";
+import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ShieldCheck } from "lucide-react";
+import { authService } from "@/services/api";
+
+export default function LoginPage() { const router = useRouter(); const [email,setEmail]=useState("admin@example.com"); const [password,setPassword]=useState("admin123"); const [error,setError]=useState(""); const [loading,setLoading]=useState(false);
+ const submit=async(e:FormEvent)=>{e.preventDefault();setLoading(true);setError("");try{const r=await authService.login(email,password);localStorage.setItem("token",r.data.access_token);router.push("/dashboard");}catch{setError("Unable to sign in. Check the API is running and try again.");}finally{setLoading(false);}};
+ return <main className="flex min-h-screen items-center justify-center bg-[#0f172a] p-6"><form onSubmit={submit} className="card w-full max-w-md p-8"><div className="mb-8 flex items-center gap-3"><div className="rounded-xl bg-blue-500/15 p-3 text-blue-400"><ShieldCheck/></div><div><h1 className="text-xl font-bold text-white">AttendAI</h1><p className="text-sm text-slate-400">Administrator sign in</p></div></div><label className="mb-2 block text-sm text-slate-300">Email</label><input className="input mb-4" value={email} onChange={e=>setEmail(e.target.value)} type="email" required/><label className="mb-2 block text-sm text-slate-300">Password</label><input className="input mb-6" value={password} onChange={e=>setPassword(e.target.value)} type="password" required/>{error&&<p className="mb-4 text-sm text-rose-400">{error}</p>}<button className="btn-primary w-full" disabled={loading}>{loading?"Signing in…":"Sign in"}</button><p className="mt-5 text-center text-xs text-slate-500">Default: admin@example.com / admin123</p></form></main>; }

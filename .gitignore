@@ -1,0 +1,26 @@
+# Node
+node_modules/
+.next/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Uploaded/generated data
+uploads/
+face_data/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Build files
+dist/
+build/
