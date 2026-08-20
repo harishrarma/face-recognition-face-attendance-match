@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Face Recognition Attendance System
 
 A runnable face-recognition attendance system with a **FastAPI + SQLite backend** and a **Next.js + Tailwind admin panel**. The project includes JWT authentication, employee CRUD, attendance records, face enrollment, recognition logging, and dashboard metrics.
@@ -78,3 +79,7 @@ The face service first attempts to import and initialize InsightFace. If that op
 ## Production considerations
 
 Use a strong `SECRET_KEY`, restrict CORS origins, protect the SQLite file, configure a real migration strategy, and install and validate InsightFace with an appropriate model/runtime before using recognition for real attendance decisions. The included webcam enrollment and recognition routes are intended as a practical development baseline.
+=======
+# face-recognition-face-attendance-match
+here u can fetch the data of present persons of u r orgn.
+>>>>>>> f810789a34f270124775bc818d5585b485a09cab
